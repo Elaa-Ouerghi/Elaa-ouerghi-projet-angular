@@ -3,16 +3,16 @@
   "version": "1.0.0",
   "description": "",
   "main": "src/server.js",
-"scripts": {
-  "start": "node src/server.js",
-  "dev": "node --watch src/server.js"
-},
-
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "swagger-jsdoc": "^6.3.0",

@@ -1,10 +1,6 @@
 const express = require('express');
 const router = express.Router();
-
-// Données temporaires en mémoire (la vraie base viendra après)
-let products = [
-  { id: 1, title: 'Vase en poterie de Nabeul', price: 45, artisanId: 1 },
-];
+const db = require('../db');
 
 /**
  * @openapi
@@ -16,7 +12,9 @@ let products = [
  *       200:
  *         description: Liste des produits
  */
-router.get('/', (req, res) => res.json(products));
+router.get('/', (req, res) => {
+  res.json(db.prepare('SELECT * FROM products').all());
+});
 
 /**
  * @openapi
@@ -46,9 +44,15 @@ router.post('/', (req, res) => {
   if (!title || price == null) {
     return res.status(400).json({ message: 'title et price sont requis' });
   }
-  const product = { id: products.length + 1, title, price, artisanId };
-  products.push(product);
-  res.status(201).json(product);
+  try {
+    const result = db
+      .prepare('INSERT INTO products (title, price, artisanId) VALUES (?, ?, ?)')
+      .run(title, price, artisanId ?? null);
+    res.status(201).json({ id: result.lastInsertRowid, title, price, artisanId });
+  } catch (err) {
+    // artisanId qui n'existe pas dans la table artisans
+    res.status(400).json({ message: "Cet artisan n'existe pas" });
+  }
 });
 
 /**
@@ -67,7 +71,7 @@ router.post('/', (req, res) => {
  *       404: { description: Produit introuvable }
  */
 router.get('/:id', (req, res) => {
-  const product = products.find(p => p.id === Number(req.params.id));
+  const product = db.prepare('SELECT * FROM products WHERE id = ?').get(req.params.id);
   if (!product) return res.status(404).json({ message: 'Produit introuvable' });
   res.json(product);
 });
@@ -95,13 +99,26 @@ router.get('/:id', (req, res) => {
  *               artisanId: { type: integer }
  *     responses:
  *       200: { description: Produit modifié }
+ *       400: { description: Données invalides }
  *       404: { description: Produit introuvable }
  */
 router.put('/:id', (req, res) => {
-  const product = products.find(p => p.id === Number(req.params.id));
-  if (!product) return res.status(404).json({ message: 'Produit introuvable' });
-  Object.assign(product, req.body);
-  res.json(product);
+  const existing = db.prepare('SELECT * FROM products WHERE id = ?').get(req.params.id);
+  if (!existing) return res.status(404).json({ message: 'Produit introuvable' });
+
+  const {
+    title = existing.title,
+    price = existing.price,
+    artisanId = existing.artisanId,
+  } = req.body;
+
+  try {
+    db.prepare('UPDATE products SET title = ?, price = ?, artisanId = ? WHERE id = ?')
+      .run(title, price, artisanId, req.params.id);
+    res.json({ id: existing.id, title, price, artisanId });
+  } catch (err) {
+    res.status(400).json({ message: "Cet artisan n'existe pas" });
+  }
 });
 
 /**
@@ -120,9 +137,8 @@ router.put('/:id', (req, res) => {
  *       404: { description: Produit introuvable }
  */
 router.delete('/:id', (req, res) => {
-  const index = products.findIndex(p => p.id === Number(req.params.id));
-  if (index === -1) return res.status(404).json({ message: 'Produit introuvable' });
-  products.splice(index, 1);
+  const result = db.prepare('DELETE FROM products WHERE id = ?').run(req.params.id);
+  if (result.changes === 0) return res.status(404).json({ message: 'Produit introuvable' });
   res.status(204).send();
 });
 
