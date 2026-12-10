@@ -12,4 +12,7 @@ export class ProductService {
   load() {
     this.http.get<Product[]>(this.apiUrl).subscribe(list => this.products.set(list));
   }
+    getById(id: number) {
+    return this.http.get<Product>(`${this.apiUrl}/${id}`);
+  }
 }

@@ -3,9 +3,9 @@
 @if (products().length === 0) {
   <p>Aucun produit pour le moment.</p>
 } @else {
-  <ul>
+  <div class="grid">
     @for (p of products(); track p.id) {
-      <li>{{ p.title }} : {{ p.price }} TND</li>
+      <app-product-card [product]="p" (selected)="openDetail($event)" />
     }
-  </ul>
+  </div>
 }
