@@ -1,0 +1,27 @@
+<a routerLink="/catalogue">← Retour</a>
+<h1>{{ editId ? 'Modifier le produit' : 'Nouveau produit' }}</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    Titre
+    <input formControlName="title" />
+  </label>
+  @if (form.controls.title.touched && form.controls.title.errors) {
+    <small class="error">Le titre est requis (3 caractères minimum).</small>
+  }
+
+  <label>
+    Prix (TND)
+    <input type="number" formControlName="price" />
+  </label>
+  @if (form.controls.price.touched && form.controls.price.errors) {
+    <small class="error">Le prix doit être supérieur à 0.</small>
+  }
+
+  <label>
+    ID de l'artisan
+    <input type="number" formControlName="artisanId" />
+  </label>
+
+  <button type="submit">Enregistrer</button>
+</form>

@@ -1,21 +1,24 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Catalogue } from './catalogue';
+import { Component, inject, OnInit } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { ProductService } from '../../services/product.service';
+import { ProductCard } from '../../components/product-card/product-card';
 
-describe('Catalogue', () => {
-  let component: Catalogue;
-  let fixture: ComponentFixture<Catalogue>;
+@Component({
+  selector: 'app-catalogue',
+  imports: [ProductCard, RouterLink],
+  templateUrl: './catalogue.html',
+  styleUrl: './catalogue.scss',
+})
+export class Catalogue implements OnInit {
+  private productService = inject(ProductService);
+  private router = inject(Router);
+  products = this.productService.products;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Catalogue],
-    }).compileComponents();
+  ngOnInit() {
+    this.productService.load();
+  }
 
-    fixture = TestBed.createComponent(Catalogue);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  openDetail(id: number) {
+    this.router.navigate(['/products', id]);
+  }
+}
