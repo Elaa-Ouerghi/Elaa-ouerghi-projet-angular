@@ -1,9 +1,8 @@
-<p>product-detail works!</p>
 <a routerLink="/catalogue">← Retour au catalogue</a>
 
 @if (product(); as p) {
   <h1>{{ p.title }}</h1>
-  <p>Prix : {{ p.price }} TND</p>
+  <p>Prix : {{ p.price | tnd }}</p>
 } @else if (notFound()) {
   <p>Produit introuvable.</p>
 }
