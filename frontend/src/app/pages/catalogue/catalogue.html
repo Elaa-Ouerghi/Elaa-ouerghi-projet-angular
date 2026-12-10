@@ -1,0 +1,11 @@
+<h1>Catalogue Creaty</h1>
+
+@if (products().length === 0) {
+  <p>Aucun produit pour le moment.</p>
+} @else {
+  <ul>
+    @for (p of products(); track p.id) {
+      <li>{{ p.title }} : {{ p.price }} TND</li>
+    }
+  </ul>
+}
