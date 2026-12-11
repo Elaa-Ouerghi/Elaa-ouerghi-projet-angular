@@ -1,0 +1,26 @@
+.topbar {
+  background: var(--blue);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.topbar nav a {
+  color: #fff;
+  margin-left: 18px;
+  text-decoration: none;
+}
+.topbar nav a:hover { text-decoration: underline; }
+
+main {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 24px;
+}

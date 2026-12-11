@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ProductService } from '../../services/product.service';
 import { ProductCard } from '../../components/product-card/product-card';
 
 @Component({
   selector: 'app-catalogue',
-  imports: [ProductCard],
+  imports: [ProductCard, RouterLink],
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.scss',
 })

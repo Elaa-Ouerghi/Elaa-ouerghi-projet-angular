@@ -1,1 +1,46 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --terracotta: #c8553d;
+  --terracotta-dark: #a8432e;
+  --blue: #1f4e79;
+  --sand: #f6efe6;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --border: #e6dccd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--sand);
+  color: var(--text);
+}
+
+h1 { color: var(--blue); margin: 0 0 16px; }
+a { color: var(--blue); }
+
+button, .btn {
+  display: inline-block;
+  background: var(--terracotta);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+button:hover, .btn:hover { background: var(--terracotta-dark); }
+button.danger { background: #b3261e; }
+button.danger:hover { background: #8c1d18; }
+
+input {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+}
+input:focus { outline: 2px solid var(--blue); }

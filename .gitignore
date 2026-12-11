@@ -1,13 +1,18 @@
 # Dépendances
 node_modules/
 
-# Build
+# Buildpire des cas
 dist/
 build/
+.angular/
 
 # Environnement
 .env
 .env.local
+
+# Base de données locale (SQLite)
+backend/data/
+*.db
 
 # Logs
 *.log

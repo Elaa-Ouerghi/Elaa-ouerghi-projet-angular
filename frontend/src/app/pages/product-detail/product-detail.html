@@ -1,10 +1,14 @@
 <a routerLink="/catalogue">← Retour au catalogue</a>
 
 @if (product(); as p) {
-  <h1>{{ p.title }}</h1>
-  <p>Prix : {{ p.price | tnd }}</p>
-  <a [routerLink]="['/products', p.id, 'edit']">Modifier</a>
-  <button (click)="remove()">Supprimer</button>
+  <div class="detail">
+    <h1>{{ p.title }}</h1>
+    <p class="price">{{ p.price | tnd }}</p>
+    <div class="actions">
+      <a class="btn" [routerLink]="['/products', p.id, 'edit']">Modifier</a>
+      <button class="danger" (click)="remove()">Supprimer</button>
+    </div>
+  </div>
 } @else if (notFound()) {
   <p>Produit introuvable.</p>
 }
