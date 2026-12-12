@@ -1,14 +1,26 @@
-<a routerLink="/catalogue">← Retour au catalogue</a>
+<a class="back-link" routerLink="/catalogue"><span aria-hidden="true">←</span> Retour au catalogue</a>
 
 @if (product(); as p) {
   <div class="detail">
-    <h1>{{ p.title }}</h1>
-    <p class="price">{{ p.price | tnd }}</p>
-    <div class="actions">
-      <a class="btn" [routerLink]="['/products', p.id, 'edit']">Modifier</a>
-      <button class="danger" (click)="remove()">Supprimer</button>
+    <div class="detail-art" aria-hidden="true">
+      <span class="detail-ring"></span>
+      <span class="detail-spark">✦</span>
+    </div>
+    <div class="detail-content">
+      <p class="eyebrow">Pièce artisanale</p>
+      <h1>{{ p.title }}</h1>
+      <p class="price">{{ p.price | tnd }}</p>
+      <p class="description">Une création sélectionnée avec soin pour apporter une touche unique à votre quotidien.</p>
+      <div class="actions">
+        <a class="btn" [routerLink]="['/products', p.id, 'edit']">Modifier le produit</a>
+        <button class="danger" (click)="remove()">Supprimer</button>
+      </div>
     </div>
   </div>
 } @else if (notFound()) {
-  <p>Produit introuvable.</p>
+  <div class="not-found">
+    <p class="eyebrow">Erreur 404</p>
+    <h1>Produit introuvable.</h1>
+    <p>Cette création n’existe pas ou n’est plus disponible.</p>
+  </div>
 }

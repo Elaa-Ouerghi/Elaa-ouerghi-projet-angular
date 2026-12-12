@@ -1,5 +1,24 @@
 <div class="card">
-  <h3>{{ product.title }}</h3>
-  <p>{{ product.price | tnd }}</p>
-  <button (click)="selected.emit(product.id)">Voir le détail</button>
+  <div class="artwork">
+    @if (product.imageURL) {
+      <img [src]="product.imageURL" [alt]="product.title" />
+    } @else {
+      <div class="placeholder" aria-hidden="true">
+        <span class="shape shape-one"></span>
+        <span class="shape shape-two"></span>
+        <span class="spark">✦</span>
+      </div>
+    }
+  </div>
+  <div class="card-content">
+    <p class="category">Pièce artisanale</p>
+    <h3>{{ product.title }}</h3>
+    <div class="card-footer">
+      <p class="price">{{ product.price | tnd }}</p>
+      <button (click)="selected.emit(product.id)" [attr.aria-label]="'Voir le détail de ' + product.title">
+        Voir le détail
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
 </div>

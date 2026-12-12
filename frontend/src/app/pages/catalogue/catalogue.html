@@ -1,11 +1,29 @@
-<section class="page-head">
-  <h1>Catalogue</h1>
-  <a class="btn" routerLink="/products/new">+ Ajouter un produit</a>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Créations faites avec soin</p>
+    <h1>Découvrez des pièces uniques.</h1>
+    <p class="intro">Un catalogue vivant où chaque objet raconte le savoir-faire de son artisan.</p>
+  </div>
+  <a class="btn add-button" routerLink="/products/new">
+    <span aria-hidden="true">+</span>
+    Ajouter un produit
+  </a>
 </section>
 
 @if (products().length === 0) {
-  <p>Aucun produit pour le moment.</p>
+  <div class="empty-state">
+    <span aria-hidden="true">✦</span>
+    <h2>Le catalogue attend sa première création.</h2>
+    <p>Ajoutez un produit pour commencer votre collection.</p>
+  </div>
 } @else {
+  <div class="catalogue-head">
+    <div>
+      <p class="eyebrow">Notre sélection</p>
+      <h2>Le catalogue</h2>
+    </div>
+    <span class="count">{{ products().length }} création{{ products().length > 1 ? 's' : '' }}</span>
+  </div>
   <div class="grid">
     @for (p of products(); track p.id) {
       <app-product-card [product]="p" (selected)="openDetail($event)" />

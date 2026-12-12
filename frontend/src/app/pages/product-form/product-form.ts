@@ -22,6 +22,7 @@ export class ProductForm implements OnInit {
     title: ['', [Validators.required, Validators.minLength(3)]],
     price: [0, [Validators.required, positivePrice]],
     artisanId: [1, [Validators.required]],
+    imageURL: [''],
   });
 
   ngOnInit() {
@@ -33,6 +34,7 @@ export class ProductForm implements OnInit {
           title: p.title,
           price: p.price,
           artisanId: p.artisanId ?? 1,
+          imageURL: p.imageURL ?? '',
         })
       );
     }

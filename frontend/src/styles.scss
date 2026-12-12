@@ -1,46 +1,70 @@
 :root {
-  --terracotta: #c8553d;
-  --terracotta-dark: #a8432e;
-  --blue: #1f4e79;
-  --sand: #f6efe6;
+  --coral: #d15b43;
+  --coral-dark: #b54430;
+  --coral-soft: #fbe9e4;
+  --sage: #5f786e;
+  --sage-soft: #edf3ef;
+  --mediterranean-blue: #1d6575;
+  --ink: #243632;
+  --muted: #65756f;
+  --cream: #f7f3eb;
   --card: #ffffff;
-  --text: #2b2b2b;
-  --border: #e6dccd;
+  --border: #deded5;
+  --shadow: 0 18px 45px rgba(40, 57, 52, 0.09);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-  background: var(--sand);
-  color: var(--text);
+  font-family: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(209, 91, 67, 0.07), transparent 28%),
+    var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
 }
 
-h1 { color: var(--blue); margin: 0 0 16px; }
-a { color: var(--blue); }
+h1, h2, h3 { letter-spacing: -0.035em; }
+h1 { color: var(--ink); margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); }
+a { color: var(--sage); }
 
 button, .btn {
   display: inline-block;
-  background: var(--terracotta);
+  background: var(--coral);
   color: #fff;
   border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  font-size: 1rem;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.2s;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
 }
-button:hover, .btn:hover { background: var(--terracotta-dark); }
+button:hover, .btn:hover {
+  background: var(--coral-dark);
+  box-shadow: 0 8px 18px rgba(209, 91, 67, 0.22);
+  transform: translateY(-1px);
+}
+button:focus-visible, .btn:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid rgba(95, 120, 110, 0.35);
+  outline-offset: 3px;
+}
 button.danger { background: #b3261e; }
 button.danger:hover { background: #8c1d18; }
 
 input {
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  padding: 12px 14px;
+  border: 1px solid #ccd3cd;
+  border-radius: 12px;
   font-size: 1rem;
   background: #fff;
+  color: var(--ink);
+  transition: border 0.2s, box-shadow 0.2s;
 }
-input:focus { outline: 2px solid var(--blue); }
+input:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 4px rgba(95, 120, 110, 0.12);
+}

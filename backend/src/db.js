@@ -21,9 +21,15 @@ db.exec(`
     title TEXT NOT NULL,
     price REAL NOT NULL,
     artisanId INTEGER,
+    imageURL TEXT,
     FOREIGN KEY (artisanId) REFERENCES artisans(id) ON DELETE CASCADE
   );
 `);
+
+const productColumns = db.prepare('PRAGMA table_info(products)').all();
+if (!productColumns.some(column => column.name === 'imageURL')) {
+  db.exec('ALTER TABLE products ADD COLUMN imageURL TEXT');
+}
 
 // Données de départ (seulement si la base est vide)
 if (db.prepare('SELECT COUNT(*) AS n FROM artisans').get().n === 0) {

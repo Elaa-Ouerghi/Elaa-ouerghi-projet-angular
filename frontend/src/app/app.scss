@@ -1,26 +1,58 @@
 .topbar {
-  background: var(--blue);
-  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(36, 54, 50, 0.1);
+  padding: 14px clamp(20px, 5vw, 72px);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  backdrop-filter: blur(16px);
 }
 .brand {
-  color: #fff;
-  font-size: 1.5rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 800;
   text-decoration: none;
-  letter-spacing: 1px;
+  letter-spacing: -0.03em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  background: var(--coral);
+  border-radius: 11px 11px 11px 3px;
+  font-size: 1rem;
+  box-shadow: 0 5px 12px rgba(209, 91, 67, 0.25);
 }
 .topbar nav a {
-  color: #fff;
-  margin-left: 18px;
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
   text-decoration: none;
+  transition: color 0.2s, background 0.2s;
 }
-.topbar nav a:hover { text-decoration: underline; }
+.topbar nav a:hover,
+.topbar nav a.active {
+  color: var(--coral-dark);
+  background: var(--coral-soft);
+}
 
 main {
-  max-width: 1000px;
-  margin: 24px auto;
-  padding: 0 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px clamp(20px, 5vw, 72px) 72px;
+}
+
+@media (max-width: 560px) {
+  .topbar { padding: 12px 20px; }
+  main { padding: 24px 20px 48px; }
 }

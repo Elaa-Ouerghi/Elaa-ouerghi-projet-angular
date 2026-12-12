@@ -1,27 +1,39 @@
-<a routerLink="/catalogue">← Retour</a>
-<h1>{{ editId ? 'Modifier le produit' : 'Nouveau produit' }}</h1>
+<a class="back-link" routerLink="/catalogue"><span aria-hidden="true">←</span> Retour au catalogue</a>
 
-<form [formGroup]="form" (ngSubmit)="submit()">
-  <label>
-    Titre
-    <input formControlName="title" />
-  </label>
-  @if (form.controls.title.touched && form.controls.title.errors) {
-    <small class="error">Le titre est requis (3 caractères minimum).</small>
-  }
+<section class="form-layout">
+  <div class="form-intro">
+    <p class="eyebrow">{{ editId ? 'Mise à jour' : 'Nouvelle création' }}</p>
+    <h1>{{ editId ? 'Modifier le produit' : 'Ajouter un produit' }}</h1>
+    <p>Renseignez les informations essentielles pour présenter votre création dans le catalogue.</p>
+  </div>
 
-  <label>
-    Prix (TND)
-    <input type="number" formControlName="price" />
-  </label>
-  @if (form.controls.price.touched && form.controls.price.errors) {
-    <small class="error">Le prix doit être supérieur à 0.</small>
-  }
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Titre
+      <input formControlName="title" placeholder="Ex. Vase en céramique" />
+    </label>
+    @if (form.controls.title.touched && form.controls.title.errors) {
+      <small class="error">Le titre est requis (3 caractères minimum).</small>
+    }
 
-  <label>
-    ID de l'artisan
-    <input type="number" formControlName="artisanId" />
-  </label>
+    <label>
+      Prix (TND)
+      <input type="number" formControlName="price" placeholder="0" />
+    </label>
+    @if (form.controls.price.touched && form.controls.price.errors) {
+      <small class="error">Le prix doit être supérieur à 0.</small>
+    }
 
-  <button type="submit">Enregistrer</button>
-</form>
+    <label>
+      ID de l'artisan
+      <input type="number" formControlName="artisanId" />
+    </label>
+
+    <label>
+      URL de l'image <span class="optional">(facultatif)</span>
+      <input type="url" formControlName="imageURL" placeholder="https://example.com/image.jpg" />
+    </label>
+
+    <button type="submit">{{ editId ? 'Mettre à jour' : 'Enregistrer le produit' }}</button>
+  </form>
+</section>

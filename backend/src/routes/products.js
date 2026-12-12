@@ -33,6 +33,7 @@ router.get('/', (req, res) => {
  *               title: { type: string }
  *               price: { type: number }
  *               artisanId: { type: integer }
+ *               imageURL: { type: string }
  *     responses:
  *       201:
  *         description: Produit créé
@@ -40,15 +41,15 @@ router.get('/', (req, res) => {
  *         description: Données invalides
  */
 router.post('/', (req, res) => {
-  const { title, price, artisanId } = req.body;
+  const { title, price, artisanId, imageURL } = req.body;
   if (!title || price == null) {
     return res.status(400).json({ message: 'title et price sont requis' });
   }
   try {
     const result = db
-      .prepare('INSERT INTO products (title, price, artisanId) VALUES (?, ?, ?)')
-      .run(title, price, artisanId ?? null);
-    res.status(201).json({ id: result.lastInsertRowid, title, price, artisanId });
+      .prepare('INSERT INTO products (title, price, artisanId, imageURL) VALUES (?, ?, ?, ?)')
+      .run(title, price, artisanId ?? null, imageURL || null);
+    res.status(201).json({ id: result.lastInsertRowid, title, price, artisanId, imageURL: imageURL || null });
   } catch (err) {
     // artisanId qui n'existe pas dans la table artisans
     res.status(400).json({ message: "Cet artisan n'existe pas" });
@@ -97,6 +98,7 @@ router.get('/:id', (req, res) => {
  *               title: { type: string }
  *               price: { type: number }
  *               artisanId: { type: integer }
+ *               imageURL: { type: string }
  *     responses:
  *       200: { description: Produit modifié }
  *       400: { description: Données invalides }
@@ -110,12 +112,13 @@ router.put('/:id', (req, res) => {
     title = existing.title,
     price = existing.price,
     artisanId = existing.artisanId,
+    imageURL = existing.imageURL,
   } = req.body;
 
   try {
-    db.prepare('UPDATE products SET title = ?, price = ?, artisanId = ? WHERE id = ?')
-      .run(title, price, artisanId, req.params.id);
-    res.json({ id: existing.id, title, price, artisanId });
+    db.prepare('UPDATE products SET title = ?, price = ?, artisanId = ?, imageURL = ? WHERE id = ?')
+      .run(title, price, artisanId, imageURL || null, req.params.id);
+    res.json({ id: existing.id, title, price, artisanId, imageURL: imageURL || null });
   } catch (err) {
     res.status(400).json({ message: "Cet artisan n'existe pas" });
   }

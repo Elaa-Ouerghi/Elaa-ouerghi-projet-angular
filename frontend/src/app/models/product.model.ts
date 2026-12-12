@@ -3,4 +3,5 @@ export interface Product {
   title: string;
   price: number;
   artisanId: number | null;
+  imageURL?: string | null;
 }
